@@ -1,4 +1,6 @@
 # Python dependencies for this repository (installed via pip)
+empy
+
 numpy
 pandas
 scipy
@@ -10,6 +12,9 @@ PyYAML
 asrl-pyboreas
 torch
 torchvision
+
+catkin_pkg
+lark
 
 # ROS2 dependencies such as rclpy, sensor_msgs, nav_msgs, message_filters,
 # and cv_bridge are provided by your ROS2 installation, not pip.

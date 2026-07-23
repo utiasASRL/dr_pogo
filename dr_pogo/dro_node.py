@@ -68,7 +68,7 @@ class DroNode(Node):
             return
         for section_name, defaults in dro_opts.items():
             if section_name not in config:
-                self.get_logger().warn(f"DRO configuration missing section '{section_name}', using defaults.")
+                self.get_logger().warning(f"DRO configuration missing section '{section_name}', using defaults.")
                 continue
             for key in defaults.keys():
                 if key in config[section_name]:
@@ -80,13 +80,13 @@ class DroNode(Node):
 
         for section_name, section_cfg in config.items():
             if section_name not in dro_opts:
-                self.get_logger().warn(
+                self.get_logger().warning(
                     f"DRO configuration section '{section_name}' is not used by defaults and will be ignored."
                 )
                 continue
             unknown_keys = set(section_cfg.keys()) - set(dro_opts[section_name].keys())
             if unknown_keys:
-                self.get_logger().warn(
+                self.get_logger().warning(
                     f"DRO configuration section '{section_name}' has unused keys: {sorted(unknown_keys)}"
                 )
 
@@ -161,7 +161,7 @@ class DroNode(Node):
     def imuCallback(self, msg):
         time = np.int64(msg.header.stamp.sec * 1e6) + np.int64(msg.header.stamp.nanosec / 1e3)
         if self.last_imu_time is not None and time <= self.last_imu_time:
-            self.get_logger().warn(f"Received out-of-order IMU message. Current time: {time}, Last time: {self.last_imu_time}")
+            self.get_logger().warning(f"Received out-of-order IMU message. Current time: {time}, Last time: {self.last_imu_time}")
             return
         self.last_imu_time = time
         imu_data = {
@@ -176,7 +176,7 @@ class DroNode(Node):
     def odometryStepIfReady(self):
         if len(self.radar_data_buffer) > 10:
             self.radar_data_buffer.pop(0)
-            self.get_logger().warn("Radar buffer > 10, likely a problem in with IMU data, dropping oldest radar.")
+            self.get_logger().warning("Radar buffer > 10, likely a problem in with IMU data, dropping oldest radar.")
 
         # Check if the first IMU is before the first radar timestamps and the last IMU is after the last radar timestamp
         if len(self.radar_data_buffer) == 0 or len(self.imu_data_buffer) == 0:

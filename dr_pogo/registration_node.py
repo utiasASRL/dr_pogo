@@ -428,7 +428,7 @@ class RegistrationNode(Node):
         candidate_path = self.resolvePath(msg.candidate_image_path)
 
         if query_path is None or candidate_path is None:
-            self.get_logger().warn(
+            self.get_logger().warning(
                 f"Skipping candidate q={msg.query_index} c={msg.candidate_index}: image path not found "
                 f"(query='{msg.query_image_path}', candidate='{msg.candidate_image_path}')."
             )
@@ -437,7 +437,7 @@ class RegistrationNode(Node):
         query_img = cv2.imread(query_path, cv2.IMREAD_GRAYSCALE)
         candidate_img = cv2.imread(candidate_path, cv2.IMREAD_GRAYSCALE)
         if query_img is None or candidate_img is None:
-            self.get_logger().warn(
+            self.get_logger().warning(
                 f"Skipping candidate q={msg.query_index} c={msg.candidate_index}: failed to read image files."
             )
             return

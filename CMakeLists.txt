@@ -9,6 +9,7 @@ find_package(ament_cmake REQUIRED)
 find_package(ament_cmake_python REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(builtin_interfaces REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(yaml-cpp REQUIRED)
@@ -73,14 +74,21 @@ add_executable(pogo_node
 )
 target_include_directories(pogo_node PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/dr_pogo/pogo
+  ${rclcpp_INCLUDE_DIRS}
+  ${nav_msgs_INCLUDE_DIRS}
+  ${geometry_msgs_INCLUDE_DIRS}
+  ${std_msgs_INCLUDE_DIRS}
+  ${builtin_interfaces_INCLUDE_DIRS}
   ${YAML_CPP_INCLUDE_DIRS}
   ${CERES_INCLUDE_DIRS}
   ${EIGEN3_INCLUDE_DIRS}
 )
-ament_target_dependencies(pogo_node
-  rclcpp
-  nav_msgs
-  geometry_msgs
+target_link_libraries(pogo_node
+  ${rclcpp_LIBRARIES}
+  ${nav_msgs_LIBRARIES}
+  ${geometry_msgs_LIBRARIES}
+  ${std_msgs_LIBRARIES}
+  ${builtin_interfaces_LIBRARIES}
 )
 target_link_libraries(pogo_node ${PROJECT_NAME}__rosidl_typesupport_cpp)
 
