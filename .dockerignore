@@ -1,0 +1,10 @@
+.git
+Dockerfile
+.dockerignore
+data
+results
+output
+pogo/build
+dro/config.yaml
+docker/*
+!docker/demo
